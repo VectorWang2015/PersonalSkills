@@ -19,7 +19,7 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("中文", fields["description"])
 
     def test_package_links(self):
-        for relative in ("SKILL.md", "README.md", "references/examples.md"):
+        for relative in ("SKILL.md", "README.md", "references/examples.md", "references/engineering-narrative.md"):
             path = ROOT / relative
             text = path.read_text(encoding="utf-8")
             for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
@@ -72,13 +72,27 @@ class SkillContractTests(unittest.TestCase):
         self.assertTrue(required.issubset(ids), required - ids)
 
     def test_no_local_project_paths(self):
-        for relative in ("SKILL.md", "README.md", "references/examples.md", "evals/cases.json"):
+        for relative in ("SKILL.md", "README.md", "references/examples.md", "references/engineering-narrative.md", "evals/cases.json"):
             text = (ROOT / relative).read_text(encoding="utf-8")
             self.assertNotRegex(
                 text,
                 r"(?:/(?:home|Users)/[^/\s]+/|[A-Za-z]:\\Users\\[^\\\s]+\\)",
                 relative,
             )
+
+    def test_engineering_narrative_cases_present(self):
+        """检查新增构思场景的存在，不将覆盖视为行为评测通过。"""
+        data = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        ids = {case["id"] for case in data["cases"]}
+        required = {
+            "engineering-motivation-not-scope",
+            "functional-flow-not-component-glossary",
+            "measure-role-not-operation-list",
+            "evidence-relevance-not-precision",
+            "enabling-work-not-only-root-fix",
+            "stage-change-not-task-recap",
+        }
+        self.assertTrue(required.issubset(ids), required - ids)
 
 
 if __name__ == "__main__":
