@@ -22,4 +22,16 @@ for path in files:
     for pattern in [r'/(?:home|media|mnt)/', r'\b(?:\d{1,3}\.){3}\d{1,3}\b', r'session-[0-9a-f]{8}', r'(?:api[_-]?key|podkey|auth[_-]?token|password)\s*[:=]']:
         assert not re.search(pattern, body, re.I), (path, 'private-project marker', pattern)
 assert (root/'tests/behavior-cases.md').read_text().count('|') >= 50
-print(f'PASS: frontmatter, {len(files)} Markdown files, local links, private-marker screening, behavior cases. Not CFD/LLM behavior validation.')
+# Transfer-method text contracts: static coverage only, not simulated agent decisions.
+method = (root/'references/05-version-maintenance.md').read_text()
+steps = ['确定目标', '还原成功链', '逐项对齐', '选择迁移部分', '最小原生验证', '接受并接续']
+positions = [method.index(f'**{step}**') for step in steps]
+assert positions == sorted(positions) and len(set(positions)) == 6
+for phrase in ['解决的问题→成立前提→实际证据', '物理原理', '设置/调试顺序', '误差预算', '关键物理关系与目标响应']:
+    assert phrase in method, phrase
+assert '成功先例迁移（V05）' in text
+assert '成功链差异（V05）' in (root/'references/02-managed-execution.md').read_text()
+scenarios = (root/'tests/behavior-cases.md').read_text().split('## 成功先例迁移：', 1)[1]
+assert '设计场景，均未声称实测' in scenarios
+assert len([line for line in scenarios.splitlines() if line.startswith('| ')]) == 6
+print(f'PASS: frontmatter, {len(files)} Markdown files, local links, private-marker screening; transfer six-step order, entry/debug links and five design scenarios. Not CFD/LLM behavior validation.')
