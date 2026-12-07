@@ -19,7 +19,7 @@ for path in files:
         target = (path.parent / link.split('#')[0]).resolve()
         assert target.is_relative_to(root), (path, link)
         assert target.is_file(), (path, link)
-    for pattern in [r'/home/', r'192\.168\.', r'\btrain6\b', r'cczh', r'session-[0-9a-f]{8}', r'podkey\s*=']:
+    for pattern in [r'/(?:home|media|mnt)/', r'\b(?:\d{1,3}\.){3}\d{1,3}\b', r'session-[0-9a-f]{8}', r'(?:api[_-]?key|podkey|auth[_-]?token|password)\s*[:=]']:
         assert not re.search(pattern, body, re.I), (path, 'private-project marker', pattern)
 assert (root/'tests/behavior-cases.md').read_text().count('|') >= 50
 print(f'PASS: frontmatter, {len(files)} Markdown files, local links, private-marker screening, behavior cases. Not CFD/LLM behavior validation.')
