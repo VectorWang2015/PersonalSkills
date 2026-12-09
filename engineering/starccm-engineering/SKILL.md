@@ -1,6 +1,6 @@
 ---
 name: starccm-engineering
-description: "使用Simcenter STAR-CCM+进行船舶自由面建模、网格/初边界配置、Java宏、原生验证、有限预算求解与真实CFD交付。优先迁移成熟工程链，按尺度选择解析能力，分层处理启动诊断、硬保护和目标响应质量。"
+description: "使用Simcenter STAR-CCM+进行船舶自由面建模、静斜航/强迫艏摇、网格/初边界配置、Java宏、原生验证、有限预算求解与真实CFD交付。优先迁移成熟工程链，按尺度选择解析能力，分层处理启动诊断、硬保护和目标响应质量。"
 ---
 
 # STAR-CCM+ 工程自动化
@@ -17,6 +17,8 @@ description: "使用Simcenter STAR-CCM+进行船舶自由面建模、网格/初�
 | 现在要做什么 | 优先阅读 | 形成的工程产物 |
 |---|---|---|
 | 船舶VOF起步/跨船复用/物理异常 | **[06 船舶工程基线](<references/06-ship-vof-engineering-baselines.md>)** | 半域选择、尺度/假设、贯通自由面与有效尾迹、壁层转接、初边界和完整配置diff |
+| 静斜航/配对/跨速模型 | [07 静斜航](<references/07-static-drift.md>) | 全域β/u/v/U、Prime I与矩原点、接受窗及前瞻留出 |
+| 强迫艏摇/有效动态响应 | [08 强迫艏摇](<references/08-forced-yaw.md>) | 单域ALE材料点/相位/U−w、分相背景、周期谐波/功与散布留出 |
 | 导入/宏/原生成网与读回 | [01 源与原生实现](<references/01-native-preflight.md>) | 实际对象/绑定、网格图与局部测值、目标安装读回 |
 | 连续求解/保存/恢复 | [02 托管与恢复](<references/02-managed-execution.md>) | 有限预算、真实进度/后端、正常源及三层处置 |
 | 晚窗响应/比较/取参 | [03 目标量与证据](<references/03-scientific-evidence.md>) | 完整有效窗口、响应/场、误差及下一步 |
