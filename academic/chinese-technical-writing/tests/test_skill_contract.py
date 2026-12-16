@@ -94,6 +94,19 @@ class SkillContractTests(unittest.TestCase):
         }
         self.assertTrue(required.issubset(ids), required - ids)
 
+    def test_research_writing_cases_present(self):
+        """保护研究写作场景；正文质量另由试读判断。"""
+        data = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        ids = {case["id"] for case in data["cases"]}
+        required = {
+            "fit-scale-and-objective",
+            "model-overview-before-symbols",
+            "abstract-selects-engineering-findings",
+            "sampling-choice-and-retrospective-check",
+            "affirmative-prose-and-critical-limit",
+        }
+        self.assertTrue(required.issubset(ids), required - ids)
+
 
 if __name__ == "__main__":
     unittest.main()
