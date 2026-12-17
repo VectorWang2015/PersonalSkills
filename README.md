@@ -105,6 +105,13 @@ STAR-CCM+工程自动化：源与几何网格核查、安装版API与实际设�
 
 ## 金融类 (`finance/`)
 
+### 财报季：独立主研与复核
+
+- [season-research](finance/season-research/SKILL.md)：分期独立判断，核对税后盈利、现金收付与融资，按[行业](finance/season-research/industry.md)选择反证和估值方法。
+- [season-key-review](finance/season-key-review/SKILL.md)：由非作者回原件复算、检查口径和关键反证，给出可落实的裁决。
+
+两项按相邻目录安装；中文读者版交付可另配下列 `human-readable-equity-report`。各自的 `runtime.md` 可用于短上下文任务，不包含个股数据。
+
 包含财报获取/解析工具，以及从金融书籍独立重蒸馏并经匿名留出评测的分析方法，主要面向 A 股财报、基本面与估值任务。
 
 ### 标准财报分析工作流
